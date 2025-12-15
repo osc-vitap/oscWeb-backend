@@ -1,5 +1,6 @@
 from flask import Blueprint, request, jsonify
-from models import db, Member
+from models.db import db
+from models.member import Member
 
 
 members_bp= Blueprint("members",__name__,url_prefix="/api/members")

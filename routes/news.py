@@ -1,5 +1,6 @@
 from flask import Blueprint, request, jsonify
-from models import db, News
+from models.db import db
+from models.news import News
 from datetime import datetime
 
 news_bp = Blueprint("news", __name__, url_prefix="/api/news")
@@ -23,7 +24,7 @@ def fetch_news():
 
     inserted = 0
     for item in scraped_news:
-        # prevent duplicates
+        # to prevent duplicates
         if not News.query.filter_by(source=item["source"]).first():
             news = News(
                 title=item["title"],

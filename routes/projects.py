@@ -1,5 +1,5 @@
 from flask import Blueprint,  jsonify
-from models import Project
+from models.project import Project
 
 
 projects_bp = Blueprint("projects", __name__, url_prefix="/api/projects")

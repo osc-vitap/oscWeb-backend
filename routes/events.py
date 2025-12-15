@@ -1,5 +1,6 @@
 from flask import Blueprint, request, jsonify
-from models import db, Event
+from models.db import db
+from models.event import Event
 from datetime import datetime
 
 events_bp = Blueprint("events", __name__, url_prefix="/api/events")
