@@ -21,19 +21,3 @@ def get_events():
         for e in events
     ])
 
-#post for create admin
-
-@events_bp.route("", methods=["POST"])
-def create_event():
-    data = request.get_json()
-
-    event = Event(
-        title=data["title"],
-        date=datetime.fromisoformat(data["date"]),
-        tag=data["tag"]
-    )
-
-    db.session.add(event)
-    db.session.commit()
-
-    return {"message": "Event created"}, 201

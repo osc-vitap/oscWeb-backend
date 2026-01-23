@@ -5,43 +5,6 @@ from datetime import datetime
 
 news_bp = Blueprint("news", __name__, url_prefix="/api/news")
 
-#get automation
-@news_bp.route("/fetch", methods=["GET"], strict_slashes=False)
-def fetch_news():
-    # mock scraped news
-    scraped_news = [
-        {
-            "title": "Linux Kernel 6.10 Released",
-            "source": "https://kernel.org",
-            "content": "New performance improvements and bug fixes"
-        },
-        {
-            "title": "Python 3.13 Features",
-            "source": "https://python.org",
-            "content": "New optimizations and syntax improvements"
-        }
-    ]
-
-    inserted = 0
-    for item in scraped_news:
-        # to prevent duplicates
-        if not News.query.filter_by(source=item["source"]).first():
-            news = News(
-                title=item["title"],
-                source=item["source"],
-                content=item["content"],
-                date=datetime.utcnow()
-            )
-            db.session.add(news)
-            inserted += 1
-
-    db.session.commit()
-
-    return {
-        "message": f"{inserted} news items fetched and stored"
-    }
-
-
 #for frontend
 @news_bp.route("", methods=["GET"])
 def get_news():
